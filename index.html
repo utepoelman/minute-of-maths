@@ -53,7 +53,46 @@
 
   .hidden { display: none !important; }
 
-  #welcome-panel, #host-panel, #player-panel, #solo-panel, #stats-panel, #instructions-modal, #history-modal-content, #share-modal-content, #install-modal-content {
+  #daily-nudge-banner {
+    width: 100%;
+    max-width: 500px;
+    background-color: var(--panel-bg);
+    border: 2px solid #fd7e14;
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nudge-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nudge-top img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .nudge-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .nudge-actions button {
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  #welcome-panel, #host-panel, #player-panel, #solo-panel, #stats-panel, #instructions-modal, #history-modal-content, #share-modal-content, #install-modal-content, #reminder-modal-content {
     width: 100%;
     max-width: 500px;
     background-color: var(--panel-bg);
@@ -93,12 +132,23 @@
   }
   .role-btn:hover { background-color: var(--primary-btn-hover); transform: translateY(-2px); }
 
+  .secondary-row-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .secondary-row-buttons .role-btn {
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+
   .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
   .checkbox-group { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 5px; }
   .checkbox-label { display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: normal; cursor: pointer; }
 
   label { font-size: 14px; font-weight: bold; margin-bottom: 6px; }
-  select, input[type="text"], input[type="number"] {
+  select, input[type="text"], input[type="number"], input[type="time"] {
     padding: 10px; font-size: 14px; border-radius: 4px; border: 1px solid var(--border-colour);
     background-color: var(--input-bg); color: var(--text-colour);
   }
@@ -139,14 +189,8 @@
     overflow: hidden;
   }
 
-  #live-timer-display {
-    flex: 0 0 auto;
-  }
-
-  #live-score-display {
-    flex: 0 0 auto;
-    text-align: right;
-  }
+  #live-timer-display { flex: 0 0 auto; }
+  #live-score-display { flex: 0 0 auto; text-align: right; }
 
   #maths-card { width: 100%; background-color: var(--panel-bg); border: 1px solid var(--border-colour); border-radius: 12px; padding: 30px 20px; text-align: center; box-sizing: border-box; box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
   #problem-display { font-size: 48px; font-weight: bold; margin-bottom: 30px; letter-spacing: 2px; display: flex; align-items: center; justify-content: center; gap: 12px; }
@@ -195,19 +239,9 @@
     border-radius: 6px;
     margin-bottom: 12px;
   }
-  .device-guide-card h4 {
-    margin: 0 0 6px 0;
-    font-size: 15px;
-  }
-  .device-guide-card ol {
-    margin: 0;
-    padding-left: 20px;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-  .device-guide-card li {
-    margin-bottom: 4px;
-  }
+  .device-guide-card h4 { margin: 0 0 6px 0; font-size: 15px; }
+  .device-guide-card ol { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.5; }
+  .device-guide-card li { margin-bottom: 4px; }
 
   .radio-option { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; cursor: pointer; font-size: 14px; font-weight: normal; }
 
@@ -247,7 +281,7 @@
   /* Print styles for PDF saving */
   @media print {
     body { background-color: white !important; color: black !important; padding: 0; }
-    #welcome-panel, #host-panel, #player-panel, #solo-panel, #stats-panel, #game-container, .modal-overlay { display: none !important; }
+    #daily-nudge-banner, #welcome-panel, #host-panel, #player-panel, #solo-panel, #stats-panel, #game-container, .modal-overlay { display: none !important; }
     #printable-history { display: block !important; width: 100%; color: black; font-family: sans-serif; }
     #printable-history table { width: 100%; border-collapse: collapse; margin-top: 15px; }
     #printable-history th, #printable-history td { border: 1px solid #ccc; padding: 8px; font-size: 12px; text-align: left; }
@@ -261,32 +295,29 @@
       border-top: 2px dashed #ccc;
       padding-top: 15px;
     }
-    .pdf-footer-left {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-    .pdf-footer-nugget {
-      width: 70px;
-      height: 70px;
-      object-fit: contain;
-    }
-    .pdf-signature-area {
-      text-align: right;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-    }
-    .paw-print-svg {
-      width: 32px;
-      height: 32px;
-      fill: #333;
-      margin-bottom: 4px;
-    }
+    .pdf-footer-left { display: flex; align-items: center; gap: 15px; }
+    .pdf-footer-nugget { width: 70px; height: 70px; object-fit: contain; }
+    .pdf-signature-area { text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+    .paw-print-svg { width: 32px; height: 32px; fill: #333; margin-bottom: 4px; }
   }
 </style>
 </head>
 <body>
+
+<!-- Smart Daily In-App Reminder Banner -->
+<div id="daily-nudge-banner" class="hidden">
+  <div class="nudge-top">
+    <img src="Nugget_black_bg.png" id="nudge-nugget-img" alt="Nugget">
+    <div style="font-size: 13px; line-height: 1.4;">
+      <b>Ready for today's Minute of Maths?</b><br>
+      <span style="opacity: 0.85;">You haven't completed a run yet today. It only takes 60 seconds!</span>
+    </div>
+  </div>
+  <div class="nudge-actions">
+    <button id="btn-nudge-start" style="background-color: #28a745; color: white;">▶ Start Now</button>
+    <button id="btn-nudge-snooze" style="background-color: #555; color: white;">⏰ Not now (15m)</button>
+  </div>
+</div>
 
 <div id="welcome-panel">
   <img src="Nugget_black_bg.png" id="welcome-nugget-img" class="welcome-nugget" alt="Nugget the Hamster">
@@ -298,7 +329,10 @@
     <button class="role-btn" id="btn-select-solo" style="background-color: #28a745;">Play Solo (Custom Settings)</button>
     <button class="role-btn btn-open-history" style="background-color: #17a2b8;">📊 View Past Results</button>
     <button class="role-btn" id="btn-select-host" style="background-color: #6f42c1;">Host Activity (Teacher/Group)</button>
-    <button class="role-btn" id="btn-open-install" style="background-color: #495057;">📲 Add App to Home Screen</button>
+    <div class="secondary-row-buttons">
+      <button class="role-btn btn-open-reminder" style="background-color: #fd7e14;">📅 Daily Reminder</button>
+      <button class="role-btn" id="btn-open-install" style="background-color: #495057;">📲 Add to Home</button>
+    </div>
   </div>
 </div>
 
@@ -316,6 +350,7 @@
   </p>
 
   <button id="btn-player-start" class="btn-primary" style="width: 100%;">Join & Play</button>
+  <button class="btn-open-reminder" style="width: 100%; margin-top: 10px; background-color: #fd7e14; color: white;">📅 Set Daily Calendar Reminder</button>
   <button class="btn-back btn-go-welcome" style="width: 100%;">Main Menu</button>
 </div>
 
@@ -482,6 +517,43 @@
   </div>
 
   <button class="btn-back btn-go-welcome" style="width: 100%;">Back</button>
+</div>
+
+<!-- Daily Calendar Reminder Modal -->
+<div id="reminder-modal" class="modal-overlay hidden">
+  <div id="reminder-modal-content">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+      <img src="Nugget.png" style="width: 48px; height: 48px; border-radius: 10px;" alt="Nugget Icon">
+      <div>
+        <h3 style="margin: 0;">Set a Daily Maths Reminder</h3>
+        <p style="font-size: 12px; opacity: 0.8; margin: 2px 0 0 0;">Get a daily phone alert with a direct link to play!</p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="reminder-time">Preferred Reminder Time:</label>
+      <input type="time" id="reminder-time" value="16:00">
+    </div>
+
+    <div class="form-group">
+      <label for="reminder-repeat">Repeat Schedule:</label>
+      <select id="reminder-repeat">
+        <option value="DAILY" selected>Every Day (Mon – Sun)</option>
+        <option value="WEEKDAYS">School Days Only (Mon – Fri)</option>
+      </select>
+    </div>
+
+    <p style="font-size: 12px; opacity: 0.85; line-height: 1.4; margin-bottom: 15px;">
+      💡 Your phone's calendar alert includes a built-in <b>Snooze</b> button if you're busy when it goes off, plus a clickable link straight to this activity.
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <button id="btn-download-ics" class="btn-primary" style="background-color: #28a745;">📥 Add to Apple / Phone Calendar (.ics)</button>
+      <button id="btn-open-gcal" class="btn-primary" style="background-color: #0056b3;">📆 Add to Google Calendar</button>
+    </div>
+
+    <button id="btn-close-reminder" class="btn-back" style="width: 100%; margin-top: 12px;">Close</button>
+  </div>
 </div>
 
 <!-- Home Screen Installation Guide Modal -->
@@ -713,6 +785,7 @@
       <button class="btn-back btn-go-welcome" style="flex: 1; margin-top: 0;">Main Menu</button>
     </div>
     <button class="btn-open-history" style="background-color: #17a2b8; color: white;">📊 View All Past Results</button>
+    <button class="btn-open-reminder" style="background-color: #fd7e14; color: white;">📅 Set Daily Reminder</button>
   </div>
 </div>
 
@@ -826,6 +899,7 @@ let config = {};
 let currentSeed = "";
 let rngInstance = null;
 let timerInterval = null;
+let snoozeTimeout = null;
 let timeLeft = 60;
 let isWaitingToStart = false;
 let isGameActive = false;
@@ -841,6 +915,8 @@ const BOX_SVG_HTML = `<svg class="math-box" viewBox="0 0 30 26"><rect x="1.5" y=
 const nuggetPhrases = ["Awesome work!", "You're a maths whiz!", "Great job!", "Keep it up!", "Super fast!", "Nugget is proud!", "Spot on!", "Unstoppable!", "Brilliant!", "Way to go!"];
 const retryPhrases = ["Almost! Try again!", "Give it another shot!", "Not quite, try once more!", "Keep going, you can do it!"];
 
+const dailyNudgeBanner = document.getElementById('daily-nudge-banner');
+const nudgeNuggetImg = document.getElementById('nudge-nugget-img');
 const welcomePanel = document.getElementById('welcome-panel');
 const hostPanel = document.getElementById('host-panel');
 const playerPanel = document.getElementById('player-panel');
@@ -863,6 +939,7 @@ const nuggetImg = document.getElementById('nugget-img');
 const speechBubble = document.getElementById('speech-bubble');
 const guideModal = document.getElementById('guide-modal');
 const installModal = document.getElementById('install-modal');
+const reminderModal = document.getElementById('reminder-modal');
 const historyModal = document.getElementById('history-modal');
 const shareModal = document.getElementById('share-modal');
 const historyTableBody = document.getElementById('history-table-body');
@@ -892,9 +969,11 @@ radioSheetExisting.addEventListener('change', () => existingSheetContainer.class
 
 function applyTheme(theme, btnColour) {
   document.body.classList.toggle('light-mode', theme === 'light');
-  welcomeNuggetImg.src = theme === 'dark' ? 'Nugget_black_bg.png' : 'Nugget.png';
-  historyNuggetImg.src = theme === 'dark' ? 'Nugget_black_bg.png' : 'Nugget.png';
-  nuggetImg.src = theme === 'dark' ? 'Nugget_black_bg.png' : 'Nugget.png';
+  const nuggetSrc = theme === 'dark' ? 'Nugget_black_bg.png' : 'Nugget.png';
+  welcomeNuggetImg.src = nuggetSrc;
+  historyNuggetImg.src = nuggetSrc;
+  nuggetImg.src = nuggetSrc;
+  nudgeNuggetImg.src = nuggetSrc;
   if (btnColour) {
     document.documentElement.style.setProperty('--primary-btn', btnColour);
     document.documentElement.style.setProperty('--primary-btn-hover', btnColour + 'cc');
@@ -913,6 +992,131 @@ document.getElementById('btn-close-guide').addEventListener('click', () => guide
 document.getElementById('btn-open-install').addEventListener('click', () => installModal.classList.remove('hidden'));
 document.getElementById('btn-close-install').addEventListener('click', () => installModal.classList.add('hidden'));
 
+/* Daily Reminder Modal & Calendar Generators */
+document.querySelectorAll('.btn-open-reminder').forEach(btn => {
+  btn.addEventListener('click', () => reminderModal.classList.remove('hidden'));
+});
+document.getElementById('btn-close-reminder').addEventListener('click', () => reminderModal.classList.add('hidden'));
+
+function getReminderDetails() {
+  const timeVal = document.getElementById('reminder-time').value || "16:00";
+  const repeatVal = document.getElementById('reminder-repeat').value;
+  const [hours, minutes] = timeVal.split(':').map(Number);
+
+  const now = new Date();
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes, 0);
+  if (start <= now) {
+    start.setDate(start.getDate() + 1);
+  }
+  const end = new Date(start.getTime() + 5 * 60000); // 5-minute event
+
+  const pad = (n) => String(n).padStart(2, '0');
+  const formatLocalICS = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+
+  const rrule = repeatVal === "WEEKDAYS"
+    ? "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"
+    : "RRULE:FREQ=DAILY";
+
+  const activityUrl = window.location.href;
+
+  return {
+    startStr: formatLocalICS(start),
+    endStr: formatLocalICS(end),
+    rrule: rrule,
+    activityUrl: activityUrl
+  };
+}
+
+document.getElementById('btn-download-ics').addEventListener('click', () => {
+  const details = getReminderDetails();
+  const icsContent = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Nugget Maths//Daily Reminder//EN",
+    "BEGIN:VEVENT",
+    `UID:nugget-maths-${Date.now()}@nuggetmaths`,
+    `DTSTAMP:${details.startStr}`,
+    `DTSTART:${details.startStr}`,
+    `DTEND:${details.endStr}`,
+    details.rrule,
+    "SUMMARY:Nugget's Minute of Maths",
+    `DESCRIPTION:Time for your daily 60-second maths run with Nugget! Play here: ${details.activityUrl}`,
+    `URL:${details.activityUrl}`,
+    "BEGIN:VALARM",
+    "TRIGGER:-PT0M",
+    "ACTION:DISPLAY",
+    "DESCRIPTION:Time for Nugget's Minute of Maths!",
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "Nugget_Daily_Maths_Reminder.ics";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+});
+
+document.getElementById('btn-open-gcal').addEventListener('click', () => {
+  const details = getReminderDetails();
+  const gcalUrl = new URL("https://calendar.google.com/calendar/render");
+  gcalUrl.searchParams.set("action", "TEMPLATE");
+  gcalUrl.searchParams.set("text", "Nugget's Minute of Maths");
+  gcalUrl.searchParams.set("dates", `${details.startStr}/${details.endStr}`);
+  gcalUrl.searchParams.set("recur", details.rrule);
+  gcalUrl.searchParams.set("details", `Time for your daily 60-second maths run with Nugget!\n\nOpen activity: ${details.activityUrl}`);
+  window.open(gcalUrl.toString(), "_blank");
+});
+
+/* Smart In-App Daily Nudge & 15-Minute Snooze */
+function getTodayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+
+function checkDailyNudge() {
+  const lastCompleted = localStorage.getItem('nugget_last_completed_day');
+  const snoozedUntil = parseInt(localStorage.getItem('nugget_snoozed_until') || "0", 10);
+  const now = Date.now();
+
+  if (lastCompleted === getTodayKey()) {
+    dailyNudgeBanner.classList.add('hidden');
+    return;
+  }
+
+  if (snoozedUntil > now) {
+    dailyNudgeBanner.classList.add('hidden');
+    clearTimeout(snoozeTimeout);
+    snoozeTimeout = setTimeout(checkDailyNudge, snoozedUntil - now);
+    return;
+  }
+
+  if (!isGameActive && !isWaitingToStart) {
+    dailyNudgeBanner.classList.remove('hidden');
+  }
+}
+
+document.getElementById('btn-nudge-start').addEventListener('click', () => {
+  dailyNudgeBanner.classList.add('hidden');
+  if (!playerPanel.classList.contains('hidden')) {
+    document.getElementById('btn-player-start').click();
+  } else {
+    welcomePanel.classList.add('hidden');
+    soloPanel.classList.remove('hidden');
+  }
+});
+
+document.getElementById('btn-nudge-snooze').addEventListener('click', () => {
+  const fifteenMins = 15 * 60 * 1000;
+  localStorage.setItem('nugget_snoozed_until', String(Date.now() + fifteenMins));
+  dailyNudgeBanner.classList.add('hidden');
+  clearTimeout(snoozeTimeout);
+  snoozeTimeout = setTimeout(checkDailyNudge, fifteenMins);
+});
+
 document.getElementById('btn-copy-apps-script').addEventListener('click', (e) => {
   navigator.clipboard.writeText(APPS_SCRIPT_SOURCE).then(() => {
     e.target.textContent = "✅ Copied to Clipboard!";
@@ -929,6 +1133,7 @@ document.querySelectorAll('.btn-go-welcome').forEach(btn => {
     gameContainer.classList.add('hidden');
     statsPanel.classList.add('hidden');
     welcomePanel.classList.remove('hidden');
+    checkDailyNudge();
   });
 });
 
@@ -1278,6 +1483,7 @@ btnChangeSettings.addEventListener('click', (e) => {
 });
 
 function prepareReadyState() {
+  dailyNudgeBanner.classList.add('hidden');
   playerPanel.classList.add('hidden');
   soloPanel.classList.add('hidden');
   statsPanel.classList.add('hidden');
@@ -1436,6 +1642,10 @@ function endGame() {
   isWaitingToStart = false;
   clearInterval(timerInterval);
 
+  // Mark today as completed so the daily nudge banner turns off for the rest of the day
+  localStorage.setItem('nugget_last_completed_day', getTodayKey());
+  dailyNudgeBanner.classList.add('hidden');
+
   const accuracy = totalAttempts > 0 ? Math.round((correctCount / totalAttempts) * 100) : 0;
   const avgTime = correctCount > 0 ? (60 / correctCount).toFixed(2) : "N/A";
 
@@ -1543,6 +1753,8 @@ window.addEventListener('load', () => {
       console.error("Could not parse direct link data", err);
     }
   }
+
+  checkDailyNudge();
 });
 </script>
 </body>
