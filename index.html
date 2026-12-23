@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en-NZ">
 <head>
-<!-- © Ute Poelman. All rights reserved. Terms of use: https://nugget-maths.co.nz/#terms -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nugget's Minute of Maths</title>
 
-<!-- Home Screen & Favicon Icons -->
-<link rel="icon" type="image/png" href="Nugget.png">
-<link rel="apple-touch-icon" href="Nugget.png">
+<!-- Home Screen, App Name & Favicon Icons -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nugget Maths">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#121212">
+
+<link rel="icon" type="image/png" sizes="512x512" href="Nugget.png">
+<link rel="apple-touch-icon" sizes="180x180" href="Nugget.png">
 <link rel="shortcut icon" href="Nugget.png">
+<link rel="manifest" href="manifest.json">
 
 <style>
   :root {
@@ -48,7 +53,7 @@
 
   .hidden { display: none !important; }
 
-  #welcome-panel, #host-panel, #player-panel, #solo-panel, #stats-panel, #instructions-modal, #history-modal-content, #share-modal-content {
+  #welcome-panel, #host-panel, #player-panel, #solo-panel, #stats-panel, #instructions-modal, #history-modal-content, #share-modal-content, #install-modal-content {
     width: 100%;
     max-width: 500px;
     background-color: var(--panel-bg);
@@ -184,6 +189,26 @@
   ol.guide-steps { padding-left: 20px; font-size: 13px; line-height: 1.6; }
   ol.guide-steps li { margin-bottom: 8px; }
 
+  .device-guide-card {
+    background-color: var(--card-bg);
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .device-guide-card h4 {
+    margin: 0 0 6px 0;
+    font-size: 15px;
+  }
+  .device-guide-card ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .device-guide-card li {
+    margin-bottom: 4px;
+  }
+
   .radio-option { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; cursor: pointer; font-size: 14px; font-weight: normal; }
 
   #game-controls-bottom {
@@ -273,6 +298,7 @@
     <button class="role-btn" id="btn-select-solo" style="background-color: #28a745;">Play Solo (Custom Settings)</button>
     <button class="role-btn btn-open-history" style="background-color: #17a2b8;">📊 View Past Results</button>
     <button class="role-btn" id="btn-select-host" style="background-color: #6f42c1;">Host Activity (Teacher/Group)</button>
+    <button class="role-btn" id="btn-open-install" style="background-color: #495057;">📲 Add App to Home Screen</button>
   </div>
 </div>
 
@@ -456,6 +482,41 @@
   </div>
 
   <button class="btn-back btn-go-welcome" style="width: 100%;">Back</button>
+</div>
+
+<!-- Home Screen Installation Guide Modal -->
+<div id="install-modal" class="modal-overlay hidden">
+  <div id="install-modal-content">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+      <img src="Nugget.png" style="width: 48px; height: 48px; border-radius: 10px;" alt="Nugget Icon">
+      <div>
+        <h3 style="margin: 0;">Add Nugget to Your Home Screen</h3>
+        <p style="font-size: 12px; opacity: 0.8; margin: 2px 0 0 0;">Launch Nugget Maths like a real app!</p>
+      </div>
+    </div>
+
+    <div class="device-guide-card">
+      <h4>🍎 Apple (iPhone & iPad)</h4>
+      <ol>
+        <li>Open this page in <b>Safari</b> (or Chrome on iOS 17+).</li>
+        <li>Tap the <b>Share</b> button (square with an arrow pointing up) at the bottom or top of your screen.</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+        <li>Check that the Nugget icon appears, then tap <b>Add</b> in the top-right corner.</li>
+      </ol>
+    </div>
+
+    <div class="device-guide-card">
+      <h4>🤖 Android (Phones & Tablets)</h4>
+      <ol>
+        <li>Open this page in <b>Google Chrome</b>.</li>
+        <li>Tap the <b>three dots (⋮)</b> in the top-right corner.</li>
+        <li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li>
+        <li>Tap <b>Install</b> or <b>Add</b> to place Nugget on your home screen.</li>
+      </ol>
+    </div>
+
+    <button id="btn-close-install" class="btn-back" style="width: 100%; margin-top: 5px;">Close</button>
+  </div>
 </div>
 
 <div id="guide-modal" class="modal-overlay hidden">
@@ -801,6 +862,7 @@ const nuggetContainer = document.getElementById('nugget-container');
 const nuggetImg = document.getElementById('nugget-img');
 const speechBubble = document.getElementById('speech-bubble');
 const guideModal = document.getElementById('guide-modal');
+const installModal = document.getElementById('install-modal');
 const historyModal = document.getElementById('history-modal');
 const shareModal = document.getElementById('share-modal');
 const historyTableBody = document.getElementById('history-table-body');
@@ -847,6 +909,9 @@ document.getElementById('solo-btn-colour').addEventListener('change', (e) => app
 
 document.getElementById('btn-show-guide').addEventListener('click', () => guideModal.classList.remove('hidden'));
 document.getElementById('btn-close-guide').addEventListener('click', () => guideModal.classList.add('hidden'));
+
+document.getElementById('btn-open-install').addEventListener('click', () => installModal.classList.remove('hidden'));
+document.getElementById('btn-close-install').addEventListener('click', () => installModal.classList.add('hidden'));
 
 document.getElementById('btn-copy-apps-script').addEventListener('click', (e) => {
   navigator.clipboard.writeText(APPS_SCRIPT_SOURCE).then(() => {
@@ -1480,6 +1545,5 @@ window.addEventListener('load', () => {
   }
 });
 </script>
-<script src="https://nugget-maths.co.nz/notice.js" defer></script>
 </body>
 </html>
